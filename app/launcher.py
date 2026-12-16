@@ -32,6 +32,7 @@ from view import Panel,box,label,button,dot
 from desktop_view import Desktop
 from language import tr
 from onboarding import installation_hint
+from tray import Tray
 
 def firewall_commands(ip):
     src,_=local_net(ip)
@@ -109,6 +110,8 @@ class Control(Panel,Gtk.Application):
         self.revision = 0
         self.blocked = False
         self.closing = False
+        self.pending = 0
+        self.tray = None
 
     def do_activate(self):
         if self.win:
@@ -132,9 +135,16 @@ class Control(Panel,Gtk.Application):
         self.prepare()
         self.desktop=Desktop(self)
         self.create_panel(Settings.load(DATA/"stream-settings.json"))
+        try:
+            enabled=not self.smoke and (DATA/"close-to-tray").read_text().strip()=="1"
+        except (OSError,ValueError):
+            enabled=False
+        self.background.set_active(enabled)
+        self.background_handler=self.background.connect("notify::active",self.change_background)
+        self.apply_background()
         self.win.present()
         for sig in (signal.SIGTERM,signal.SIGINT):
-            GLibUnix.signal_add(GLib.PRIORITY_DEFAULT,sig,self.win.close)
+            GLibUnix.signal_add(GLib.PRIORITY_DEFAULT,sig,self.quit_app)
         self.render()
         try:
             self.refresh()
@@ -229,6 +239,9 @@ class Control(Panel,Gtk.Application):
         self.render()
 
     def key_pressed(self,_controller,keyval,_code,_state):
+        if keyval in (Gdk.KEY_q,Gdk.KEY_Q) and _state & Gdk.ModifierType.CONTROL_MASK:
+            self.quit_app()
+            return True
         if self.setup.shown():
             if keyval==Gdk.KEY_Escape:
                 self.setup.back()
@@ -254,13 +267,72 @@ class Control(Panel,Gtk.Application):
         self.win.close()
         return False
 
+    def change_background(self,*_):
+        try:
+            atomic_text(DATA/"close-to-tray","1\n" if self.background.get_active() else "0\n")
+        except OSError:
+            with self.background.handler_block(self.background_handler):
+                self.background.set_active(not self.background.get_active())
+            self.background_note.set_text(tr("Could not save this setting."))
+            return
+        self.apply_background()
+
+    def apply_background(self):
+        if self.tray:
+            self.tray.close()
+            self.tray=None
+        if self.background.get_active() and not self.smoke:
+            self.tray=Tray(self.win.present,self.tray_wifi,self.quit_app,self.tray_available)
+            self.render()
+        self.tray_available(bool(self.tray and self.tray.available))
+
+    def tray_available(self,available):
+        if self.closing:return
+        if not available and not self.win.get_visible() and self.win.get_realized():
+            self.win.present()
+        tooltip=tr("Hide in system tray") if available else tr("Close")
+        self.close_btn.set_tooltip_text(tooltip)
+        self.close_btn.update_property([Gtk.AccessibleProperty.LABEL],[tooltip])
+        if available:
+            note=tr("Wi-Fi, microphone and desktop sharing keep their current state. Press Ctrl+Q to quit.")
+        elif self.background.get_active():
+            note=tr("No system tray detected. Closing the window will quit Linux VR.")
+        else:
+            note=tr("Keep Linux VR and Wi-Fi running when you close the window.")
+        self.background_note.set_text(note)
+
+    def tray_wifi(self):
+        if self.closing:return
+        if not self.proc and (self.setup.shown() or not self.entry.get_text().strip()):
+            self.win.present()
+            if not self.setup.shown():self.show_page("network")
+            return
+        self.network_action()
+        if self.fault:self.win.present()
+
     def close(self,*_):
+        if not self.closing and self.tray and self.tray.available:
+            if self.pending_request:self.answer(False)
+            self.win.set_visible(False)
+            return True
+        self.shutdown_session()
+        return False
+
+    def quit_app(self,*_):
+        self.shutdown_session()
+        self.quit()
+        return False
+
+    def shutdown_session(self):
+        if self.closing:return
         self.closing=True
+        if self.tray:
+            self.tray.close()
+            self.tray=None
         if self.pending:
             GLib.source_remove(self.pending)
             self.commit()
         self.stop()
-        return False
 
     def stop(self):
         if hasattr(self,"desktop"):self.desktop.stop()
@@ -595,6 +667,8 @@ class Control(Panel,Gtk.Application):
             self.foot.set_text(f"{NAME}    ·    "+(tr("The quick test ends automatically after 20 seconds.") if short else tr("Settings are saved automatically.")))
 
         self.live_panel(busy,late)
+        if self.tray:
+            self.tray.update(busy,self.streaming and not late,bool(self.pending_request))
 
     def steam(self):
         if not self.listening:return
@@ -653,5 +727,5 @@ if __name__ == "__main__":
     try:
         status = app.run([sys.argv[0]])
     finally:
-        app.stop()
+        app.shutdown_session()
     sys.exit(1 if app.smoke and not app.ok else status)

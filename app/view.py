@@ -125,9 +125,9 @@ class Panel(Specs):
         self.settings=profile
         self.ip_dirty=False
         # A fixed 3:2 window keeps tiling compositors from stretching the panel
-        # across an entire 4K workspace. --skalierbar opts back into tiling.
+        # across an entire 4K workspace. --resizable opts back into tiling.
         self.win.set_default_size(900,600)
-        self.win.set_resizable("--skalierbar" in sys.argv)
+        self.win.set_resizable("--resizable" in sys.argv)
         self.win.set_size_request(716,458)
         self.root=Gtk.Stack()
         self.root.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
@@ -161,6 +161,7 @@ class Panel(Specs):
         title=row(mark,grow(label("Linux VR   ·   PICO Business Streaming","appname",False)),space=14)
         title.set_margin_start(10)
         close=tool("close",tr("Close"),self.win.close)
+        self.close_btn=close
         close.add_css_class("close")
         system=tool("system",tr("System"),lambda:self.go_spec("pc"))
         group=row(grow(title),self.help,system,self.diag,self.more,div(),tool("min",tr("Minimize"),self.win.minimize),close,space=3)
@@ -426,6 +427,9 @@ class Panel(Specs):
         self.locked.extend([self.lanes,self.testbox,self.confirm])
         screen.append(slab(text_block(tr("Confirm on PC"),
             tr("Ask before each new session. Turning this off allows direct reconnection.")),self.confirm))
+        self.background=switch(False,tr("Close to system tray"))
+        self.background_note=label("","small")
+        screen.append(slab(text_block(tr("Close to system tray"),self.background_note),self.background))
         screen.append(slab(text_block(tr("Dual video channels"),tr("Alternate frames between two connections.")),self.lanes))
         screen.append(slab(text_block(tr("20-second quick test"),tr("Wi-Fi stops after 20 seconds or when you disconnect.")),self.testbox))
         self.firewall=button(tr("Check UFW and show rules"),self.rules)
@@ -474,7 +478,7 @@ class Panel(Specs):
         screen.append(slab(text_block(tr("Can’t see your PC?"),tr("Select “{0}” in PICO Business Streaming under Wi-Fi. Connect both devices to the same network.").format(NAME)),button(tr("Wi-Fi"),lambda:self.show_page("network"))))
         screen.append(slab(text_block(tr("Stuck on “Starting SteamVR”"),tr("Put on the headset and move your head slightly. If the screen stays blank, reopen the PICO app and reconnect."))))
         screen.append(slab(text_block(tr("View the desktop"),tr("Select the “Linux VR” tab in the SteamVR dashboard.")),button(tr("Controls"),lambda:self.show_page("controller"))))
-        screen.append(slab(text_block(tr("Disconnect"),tr("Stop Wi-Fi or press Esc in the main window. Closing the app ends streaming."))))
+        screen.append(slab(text_block(tr("Disconnect"),tr("Press Esc in the main window to stop Wi-Fi. Press Ctrl+Q to quit, even with the tray enabled."))))
         screen.append(row(grow(label(tr("Independent Linux host for PICO Neo3 Pro."),"small")),button(tr("Open guide"),self.guide,"link")))
 
     def language_changed(self,btn,*_):

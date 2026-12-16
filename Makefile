@@ -19,4 +19,5 @@ test:
 	@set -e; for suite in settings confirm preflight models public_gpu business1 permission interruptions portal; do \
 		/usr/bin/python3 -B tests/test_$$suite.py; \
 	done
+	@if command -v dbus-run-session >/dev/null; then /usr/bin/python3 -B tests/test_tray.py; fi
 	@if test -x app/bin/pbs-wlan; then /usr/bin/python3 -B tests/test_install.py; fi

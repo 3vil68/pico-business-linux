@@ -1,4 +1,4 @@
-# Build and install Linux VR 1.0.0-beta.1
+# Build and install Linux VR 1.0.0-beta.2
 
 Linux VR requires x86-64 Linux. The build was tested on CachyOS. The Arch Linux and Fedora 45 package lists were checked against distribution metadata. Building requires no headset, Steam installation or GPU.
 

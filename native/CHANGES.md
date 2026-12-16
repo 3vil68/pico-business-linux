@@ -1,3 +1,8 @@
+# Changes in 1.0.0-beta.2
+
+- Added optional close-to-tray behavior and a StatusNotifier menu with Wi-Fi and quit controls.
+- Restored the window on connection requests and panel loss. Ctrl+Q and termination signals always quit.
+
 # Changes in 1.0.0-beta.1
 
 Modified on 2026-12-16 from [xkeyC/pico-connect-linux at 2ae5b93](https://github.com/xkeyC/pico-connect-linux/tree/2ae5b932aff285c1909e855ff48cb683b7691a15). See [NOTICE](../NOTICE), [license](../LICENSE) and [build instructions](../BUILD.md). The complete work includes the Python files and UI under `app/`.

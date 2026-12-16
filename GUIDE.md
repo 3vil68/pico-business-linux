@@ -4,7 +4,7 @@
 
 Tested with a **PICO Neo3 Pro running PICO Business Streaming 1.2.10** on CachyOS, Hyprland and AMD. The other Business headsets in System are previews. Changing the model changes the artwork and spec sheet only. This host has no connection path for consumer **PICO Connect** or Business Streaming 2.x.
 
-## Install 1.0.0-beta.1
+## Install 1.0.0-beta.2
 
 Install the [packages for your distribution](BUILD.md), native Steam and SteamVR. Streaming requires x86-64 Linux and an AMD GPU with VA-API encoding. Run these commands as your regular user without `sudo`.
 
@@ -28,6 +28,12 @@ make install
 Opening the app with a saved headset IP starts advertising the PC. **Settings → Wi-Fi → Confirm on PC** is on by default for new installs. Turning it off lets the headset app resume a connection automatically, even as soon as you press **Start Wi-Fi** on the PC.
 
 Use a trusted LAN only. An IP filter cannot authenticate the headset. Connecting shares VR video and PC audio. Microphone and desktop access require separate permission. Select **Stop Wi-Fi** or press **Esc** in the main window to end streaming. Remove the headset if the image looks distorted.
+
+## Keep running in the background
+
+Turn on **Settings → Wi-Fi → Close to system tray**. Closing the window keeps the current Wi-Fi, stream, microphone and desktop sharing state. Click the tray icon or launch Linux VR again to reopen the window. The tray menu can start or stop Wi-Fi. Choose **Quit** or press **Ctrl+Q** in the window to end all sharing and exit.
+
+This option is off by default. It requires a StatusNotifier tray on the desktop. With no tray available, closing the window still quits the app. If the panel disappears while Linux VR is hidden, the window reopens. Connection requests still require approval when **Confirm on PC** is enabled.
 
 ## Desktop
 

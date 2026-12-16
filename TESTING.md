@@ -1,4 +1,4 @@
-# Test notes for 1.0.0-beta.1
+# Test notes for 1.0.0-beta.2
 
 ## Hardware
 
@@ -17,9 +17,13 @@ The streaming engine was retested with SteamVR and a simulated headset on this P
 | GTK | Setup, navigation, connection status and desktop controls passed in German and English on a virtual display. |
 | Reconnect | Automatic resume worked. Two separate PC approvals were required when enabled. Invalid and stale approvals were rejected. |
 
+## Tray checks
+
+The tray was tested with Quickshell on Hyprland and a simulated panel on an isolated D-Bus. Checks cover hide and restore, reopening from the launcher, connection prompts, stopping Wi-Fi, explicit exit and loss of the panel. The tray tests used a simulated Wi-Fi process. Run `python3 -B tests/test_tray.py` with `dbus-run-session` installed. Run `python3 -B tests/test_background.py` on a graphical test session.
+
 ## SteamVR loopback
 
-The local receiver supplied generated motion and silent audio input. It checked the tracking handshake, stream headers, pose timestamps, keyframe requests and continuous frame numbers. FFmpeg decoded both video channels. Each of the 16 runs used about 5.5 seconds of video. The 72 Hz runs requested a session over UDP. The 90 Hz runs used direct TCP resume.
+These results are from the beta.1 streaming engine, unchanged in beta.2. The local receiver supplied generated motion and silent audio input. It checked the tracking handshake, stream headers, pose timestamps, keyframe requests and continuous frame numbers. FFmpeg decoded both video channels. Each of the 16 runs used about 5.5 seconds of video. The 72 Hz runs requested a session over UDP. The 90 Hz runs used direct TCP resume.
 
 | Render per eye | 72 Hz H.264 | 72 Hz HEVC | 90 Hz H.264 | 90 Hz HEVC |
 | --- | ---: | ---: | ---: | ---: |
