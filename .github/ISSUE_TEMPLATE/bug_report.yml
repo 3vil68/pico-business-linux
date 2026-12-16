@@ -1,0 +1,32 @@
+name: Bug report
+description: English or German. Include the setup and steps to reproduce.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and at which step did it fail?
+    validations:
+      required: true
+  - type: input
+    id: headset
+    attributes:
+      label: Headset model and headset app version
+      placeholder: PICO Neo3 Pro, Business Streaming 1.2.10
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: PC specs and host version
+      description: Press F1 and select Review report. Check the text before pasting. Include your distro, desktop, GPU, drivers, SteamVR, video profile and Wi-Fi band if known.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error or diagnostics
+      description: Remove names, IPs, serial numbers, account IDs, paths and other private details.
+      render: text

@@ -1,0 +1,17 @@
+/app/bin/
+/native/target/
+/native/*/build/
+**/__pycache__/
+*.pyc
+*.log
+*.h26[45]
+*.pcap*
+*.dll
+*.exe
+*.apk
+.env
+.pico-local
+/settings.json
+/stream-settings.json
+/neo3-ip
+/.venv/

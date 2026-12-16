@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+set -eu
+cd -- "$(dirname -- "$(readlink -f -- "$0")")"
+case "${1:-}" in
+    --help|-h)
+        echo "Usage: pico-business-linux [--setup | --no-wifi | --quick-test | --check | --version]"
+        echo "  --setup       Run the headset setup wizard"
+        echo "  --no-wifi     Start with Wi-Fi off"
+        echo "  --quick-test  Stop streaming automatically after 20 seconds"
+        echo "  --check       Check local runtime requirements"
+        exit 0 ;;
+    --version) echo "Linux VR 1.0.0-beta.1"; exit 0 ;;
+    --check) exec /usr/bin/python3 -B ./preflight.py ;;
+    ""|--setup|--no-wifi|--quick-test) ;;
+    *) echo "Unknown option. See pico-business-linux --help." >&2; exit 2 ;;
+esac
+if (( $# > 1 )); then echo "Specify only one startup mode." >&2; exit 2; fi
+exec /usr/bin/python3 -B ./launcher.py "$@"

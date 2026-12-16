@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="224" height="156" viewBox="0 0 224 156">
+<defs>
+ <linearGradient id="crown" x1="0" y1=".7" x2="0" y2="0"><stop stop-color="#191c22"/><stop offset="1" stop-color="#505662"/></linearGradient>
+ <linearGradient id="hood" x2=".05" y2="1"><stop stop-color="#080c11"/><stop offset=".4" stop-color="#363a41"/><stop offset="1" stop-color="#16191d"/></linearGradient>
+ <linearGradient id="side"><stop stop-color="#bbc2d0"/><stop offset=".28" stop-color="#fff"/><stop offset=".5" stop-color="#e1e6f0"/><stop offset="1" stop-color="#424754"/></linearGradient>
+ <linearGradient id="shade" x2=".06" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#edf0f7"/><stop offset="1" stop-color="#c5cbd6"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#596274"/><stop offset=".1" stop-color="#ccd5e2"/><stop offset=".31" stop-color="#fff"/><stop offset=".65" stop-color="#fafcff"/><stop offset=".87" stop-color="#e7ecf7"/><stop offset="1" stop-color="#7c8290"/></linearGradient>
+ <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#545b68"/><stop offset=".24" stop-color="#454b56"/><stop offset=".85" stop-color="#30353f"/><stop offset="1" stop-color="#171a21"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#000" stop-opacity=".5"/><stop offset=".19" stop-color="#000" stop-opacity="0"/><stop offset=".69" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#111725" stop-opacity=".55"/></linearGradient>
+ <radialGradient id="sh"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lens"><stop stop-color="#6b91b6"/><stop offset=".34" stop-color="#222b3c"/><stop offset=".85" stop-color="#0c101a"/><stop offset="1" stop-color="#585d66"/></radialGradient>
+ <g id="ear"><path d="M28 52Q21 39 15 43L6 49Q3 64 9 96L20 97L29 90Z" fill="url(#side)"/><path d="M15 44Q11 56 16 96" stroke="#828997" fill="none"/></g>
+ <g id="cam"><circle r="5.1" fill="#101620" stroke="#767a82"/><circle r="3.6" fill="url(#lens)"/><circle cx="-1" cy="-1.1" r=".84" fill="#bacfe7"/></g>
+ <path id="face" d="M17 86C17 43 32 31 73 29Q112 27 151 29C192 31 207 43 207 86L204 103H20Z"/>
+ <path id="lower" d="M17 97H207Q205 131 182 133Q112 139 42 133Q19 131 17 97"/>
+</defs>
+<ellipse cx="112" cy="145" rx="108" ry="10" fill="url(#sh)"/>
+<path fill="url(#hood)" d="M26 61Q33 20 68 20Q112 15 156 20Q191 20 198 61L189 120Q180 140 147 140H77Q44 140 35 120Z"/>
+<rect x="103" y="6" width="18" height="28" rx="2" fill="url(#crown)"/><path d="M105 7v21m14-21v21" stroke="#1b1e26" stroke-width=".6"/>
+<use xlink:href="#ear"/><use xlink:href="#ear" transform="translate(224) scale(-1 1)"/>
+<use xlink:href="#face" fill="url(#rim)"/>
+<path d="M20 97Q17 52 41 43C60 35 164 35 183 43Q207 52 204 97Z" fill="url(#shade)" stroke="#d4d7df" stroke-width=".6"/>
+<path d="M44 43C70 36 154 36 180 43" stroke="white" fill="none" stroke-width="1.5"/>
+<rect x="95" y="34" width="34" height="3" rx="1.5" fill="#a2aab9"/><path stroke="#363c45" stroke-width="2" stroke-dasharray="1 1" d="M97 35.5H127"/>
+<use xlink:href="#lower" fill="url(#dark)"/><use xlink:href="#lower" fill="url(#edge)"/>
+<path d="M18 97H206" stroke="#1f252d" stroke-width=".8"/>
+<use xlink:href="#cam" x="30" y="57"/><use xlink:href="#cam" x="194" y="57"/>
+<use xlink:href="#cam" x="34" y="119"/><use xlink:href="#cam" x="190" y="119"/>
+<rect x="174" y="33.5" width="9" height="2.5" rx="1.2" fill="#6ba6ff"/>
+</svg>

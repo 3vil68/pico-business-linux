@@ -1,0 +1,121 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+window.pbs { background: #1f1f1f; color: #e4e4e4; font-family: "Noto Sans", sans-serif; font-size: 15px; }
+window.pbs.csd { border-radius: 12px; }
+window.pbs .titlebar, .pbs windowhandle, .pbs .header { background:#141414; box-shadow:none; border:none; min-height:0; padding:0; }
+.pbs .header { min-height:54px; padding:0 12px 0 16px; }
+.pbs .appname { font-weight:400; font-size:15px; color:#b5b5b5; }
+.pbs .surface { background:#1f1f1f; }
+.pbs separator.vertical { min-height:17px; min-width:1px; margin:0 8px; background:#3d3d3d; }
+.pbs .home { padding:24px 28px; }
+.pbs .sub { font-size:15px; color:#b4b4b4; }
+.pbs .hero { font-size:25px; font-weight:700; color:#ededed; letter-spacing:-.4px; }
+.pbs .title { color:#e7e7e7; font-weight:600; font-size:18px; margin:5px 0; }
+.pbs .devicename { font-size:14px; color:#bcbcbc; font-weight:500; }
+.pbs .dot { background:#666; border-radius:20px; }
+.pbs .dot.ready { background:#529dff; }
+.pbs .dot.ready:first-child { background:#385887; }
+.pbs .dot.ready:nth-child(2) { background:#447ecf; }
+.pbs .small,.pbs .info { font-size:13px; color:#afafaf; }
+.pbs .footer { background:#1f1f1f; border-top:1px solid #343434; padding:10px 24px; min-height:37px; }
+.pbs .quicktext { font-size:14px; color:#ccc; font-weight:500; }
+.pbs .status { font-size:14px; color:#a0a0a0; }
+.pbs .ok { color:#a4d556; }
+.pbs .small.ok { color:#a8c9f8; }
+.pbs .err { color:#ff8680; }
+.pbs button { color:#ddd; background:#343434; box-shadow:none; border:1px solid transparent; border-radius:8px; padding:7px 14px; font-weight:500; font-size:15px; min-height:23px; min-width:0; }
+.pbs button:hover { background:#414141; color:#fff; }
+.pbs button:active { background:#494949; }
+.pbs button.main { background:#3d8bff; color:white; font-size:15px; padding:9px 22px; font-weight:600; }
+.pbs button.main:hover { background:#5599ff; }
+.pbs button.main:active { background:#1c71ef; }
+.pbs button.main.stop,.pbs button.endshare { background:#333; color:#d5d5d5; font-weight:500; }
+.pbs button.main.stop:hover,.pbs button.endshare:hover { background:#424242; color:#fff; }
+.pbs button.tool { padding:0; min-height:36px; min-width:38px; background:transparent; }
+.pbs button.tool image { opacity:.9; }
+.pbs button.tool:hover image { opacity:1; }
+.pbs button.tool:hover,.pbs button.profile:hover,.pbs button.link:hover,.pbs button.subtle:hover { background:#ffffff0e; }
+.pbs button.tool:active,.pbs button.link:active,.pbs button.profile:active { background:#ffffff15; }
+.pbs button.close:hover { background:#a43b36; }
+.pbs button.link,.pbs button.subtle,.pbs button.profile { background:transparent; color:#67aaff; padding:4px 8px; font-size:14px; }
+.pbs .header button.link { font-size:16px; padding:6px 12px; }
+.pbs button.subtle { color:#aaa; font-weight:400; margin-top:10px; }
+.pbs button.subtle:hover { color:#ddd; }
+.pbs .side { background:#1f1f1f; padding:10px 14px 18px; }
+.pbs .settingshead { font-size:23px; font-weight:700; margin:13px 10px 18px; letter-spacing:-.45px; }
+.pbs button.nav { background:transparent; padding:10px 15px; min-height:25px; border-radius:10px; }
+.pbs button.nav label { font-size:16px; font-weight:500; color:#a9a9a9; }
+.pbs button.nav image { opacity:.72; }
+.pbs button.nav:hover { background:#ffffff0a; }
+.pbs button.nav:checked { background:#343434; }
+.pbs button.nav:checked label { color:#f0f0f0; }
+.pbs button.nav:checked image { opacity:1; }
+.pbs .options { background:#292929; }
+.pbs .setcontent { padding:21px 28px 28px; }
+.pbs .slab { background:#323232; border-radius:13px; padding:12px 16px; min-height:38px; }
+.pbs .slab button { background:#444; }
+.pbs .slab button:hover { background:#505050; }
+.pbs .settingtitle { color:#e1e1e1; font-size:15px; font-weight:500; }
+.pbs .lamp { color:#aaa; font-size:13px; }
+.pbs .lamp.ok { color:#a5db65; }
+.pbs button.mode { background:#363636; padding:11px 3px; border-radius:10px; }
+.pbs button.mode:hover { background:#414141; }
+.pbs button.mode:checked { background:#253f61; border:1px solid #529dff; }
+.pbs button.mode .modehead { color:#ddd; font-size:15px; }
+.pbs button.mode:checked .modehead { color:#9cc8ff; }
+.pbs button.mode .modesize { font-size:12px; color:#bcbcbc; font-weight:400; }
+.pbs button.mode:checked .modesize { color:#e0eafe; }
+.pbs button:disabled,.pbs scale:disabled,.pbs entry:disabled,.pbs switch:disabled { opacity:.6; }
+.pbs button.mode:checked:disabled { opacity:.9; }
+.pbs button:focus-visible,.pbs scale:focus-visible,.pbs switch:focus-visible { outline:2px solid #82bbff; outline-offset:1px; }
+.pbs entry,.pbs dropdown > button { border-radius:8px; border:1px solid transparent; background:#424242; padding:6px 12px; color:#e7e7e7; box-shadow:none; min-height:23px; }
+.pbs entry:focus-within { border-color:#529dff; }
+.pbs dropdown > button:hover { background:#505050; }
+.pbs dropdown popover contents { background:#3d3d3d; color:#e0e0e0; }
+.pbs .value { color:#e1e1e1; font-size:14px; font-weight:500; font-feature-settings:"tnum"; }
+.pbs scale { min-width:70px; padding:10px; }
+.pbs scale trough,.pbs scale highlight { border:0; box-shadow:none; min-height:6px; border-radius:6px; background:#545454; }
+.pbs scale highlight { background:#529dff; }
+.pbs scale slider { background:#fff; border:none; border-radius:50%; min-width:17px; min-height:17px; margin:-6px; box-shadow:0 1px 3px #00000066; }
+.pbs switch { min-height:24px; min-width:46px; border-radius:16px; border:none; background:#525252; padding:0; }
+.pbs switch image { opacity:0; }
+.pbs switch slider { background:#cacaca; min-width:20px; min-height:20px; margin:2px; border:0; border-radius:50%; box-shadow:0 1px 4px #0003; }
+.pbs switch:checked { background:#3d8bff; }
+.pbs switch:checked slider { background:white; }
+.pbs .share { padding:5px; }
+.pbs textview,.pbs textview text { color:#dedede; background:#171717; font-size:13px; }
+.pbs scrollbar { background:transparent; }
+.pbs scrollbar slider { border-radius:8px; min-width:5px; background:#626262; }
+.pbs .share { padding:24px; }
+.pbs button.link label { text-decoration-line:none; }
+.pbs .badge { background:rgba(154,209,43,.14); color:#a0d84c; font-size:12px; font-weight:500; border-radius:12px; padding:3px 9px; }
+.pbs scale trough,.pbs scale highlight { margin:0; padding:0; min-width:2px; }
+.pbs .setcontent { padding-bottom:16px; }
+.pbs .footer separator.vertical { min-height:16px; }
+.pbs .footer > label { margin-right:4px; }
+.pbs .footer .status.ok { color:#bcdcad; }
+.pbs .home.compact { padding:8px 18px; }
+.pbs .home.compact button.subtle { margin-top:1px; }
+.pbs .home.compact .hero { font-size:22px; }
+.pbs .osname { color:#f3f8ff; font-weight:600; font-size:13px; letter-spacing:.1px; }
+.pbs button.device, .pbs button.device:hover, .pbs button.device:active { background:transparent; min-width:0; min-height:0; border:0; padding:0; }
+.pbs button.device:hover picture { filter:brightness(1.09); }
+.pbs .info_table { background:#323232; border-radius:11px; padding:3px 16px; }
+.pbs .data_row { padding:9px 0; }
+.pbs .ruled { border-top:1px solid #414141; }
+.pbs .data_value { color:#e7e7e7; font-size:14px; font-feature-settings:"tnum"; }
+.pbs .side { padding:10px 14px 14px; }
+.pbs button.nav { padding:8px 14px; min-height:24px; }
+.pbs .settingshead { margin:12px 10px 15px; }
+.pbs .rail { padding:30px 22px 24px; background:#1f1f1f; }
+.pbs .step { padding:8px 0; color:#aaa; }
+.pbs .stepname { font-size:15px; font-weight:500; }
+.pbs .stepno { min-height:28px; min-width:28px; background:#363636; border-radius:16px; font-size:13px; font-weight:600; color:#cecece; }
+.pbs .current .stepno,.pbs .setupbody .stepno { background:#327bee; color:white; }
+.pbs .current .stepname { color:white; font-weight:600; }
+.pbs .finished .stepno { background:#263b57; color:#a0caff; }
+.pbs .setupbody { padding:22px 28px 20px; }
+.pbs .wizardtitle { font-size:23px; font-weight:650; color:#eee; }
+.pbs .wizardactions { border-top:1px solid #3b3b3b; padding:16px 28px; }
+.pbs .checkrow { padding:5px 0; }
+.pbs .checkrow + .checkrow { border-top:1px solid #424242; }
+.pbs .warn { color:#efbd62; }
