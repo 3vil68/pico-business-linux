@@ -1,3 +1,7 @@
+# Changes in 1.0.0-beta.3
+
+- Send the tray icon directly to the panel, including for connection requests and tooltips. This fixes a missing-icon placeholder on Quickshell.
+
 # Changes in 1.0.0-beta.2
 
 - Added optional close-to-tray behavior and a StatusNotifier menu with Wi-Fi and quit controls.

@@ -11,7 +11,7 @@ case "${1:-}" in
         echo "  --quick-test  Stop streaming automatically after 20 seconds"
         echo "  --check       Check local runtime requirements"
         exit 0 ;;
-    --version) echo "Linux VR 1.0.0-beta.2"; exit 0 ;;
+    --version) echo "Linux VR 1.0.0-beta.3"; exit 0 ;;
     --check) exec /usr/bin/python3 -B ./preflight.py ;;
     ""|--setup|--no-wifi|--resizable|--quick-test) ;;
     *) echo "Unknown option. See pico-business-linux --help." >&2; exit 2 ;;

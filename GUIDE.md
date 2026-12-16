@@ -4,7 +4,7 @@
 
 Tested with a **PICO Neo3 Pro running PICO Business Streaming 1.2.10** on CachyOS, Hyprland and AMD. The other Business headsets in System are previews. Changing the model changes the artwork and spec sheet only. This host has no connection path for consumer **PICO Connect** or Business Streaming 2.x.
 
-## Install 1.0.0-beta.2
+## Install 1.0.0-beta.3
 
 Install the [packages for your distribution](BUILD.md), native Steam and SteamVR. Streaming requires x86-64 Linux and an AMD GPU with VA-API encoding. Run these commands as your regular user without `sudo`.
 

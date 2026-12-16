@@ -12,7 +12,7 @@ ITEM = "org.kde.StatusNotifierItem"
 ITEM_PATH = "/StatusNotifierItem"
 MENU = "com.canonical.dbusmenu"
 MENU_PATH = "/MenuBar"
-ICON = "io.github._3vil68.LinuxVR"
+ICON_PATH = str(Path(__file__).resolve().with_name("pico-wlan.svg"))
 PROPS = "org.freedesktop.DBus.Properties"
 V = GLib.Variant
 
@@ -59,7 +59,7 @@ def icon_pixmap():
     try:
         gi.require_version("GdkPixbuf","2.0")
         from gi.repository import GdkPixbuf
-        icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(Path(__file__).with_name("pico-wlan.svg")),32,32,True)
+        icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(ICON_PATH,32,32,True)
         pixels = icon.get_pixels()
         if icon.get_n_channels() == 4 and icon.get_rowstride() == 4*icon.get_width():
             argb = bytearray(len(pixels))
@@ -202,11 +202,14 @@ class Tray:
         if iface == MENU:
             data = dict(Version=3,TextDirection="ltr",Status="normal",IconThemePath=[])
             return V(MENU_TYPES[key],data[key])
+        # Quickshell prioritizes any nonempty theme name over the supplied
+        # pixels, even if its theme cache has no entry for the application.
+        icon_name = "" if self.pixmap else ICON_PATH
         data = dict(Category="ApplicationStatus", Id="pico-business-linux", Title="Linux VR",
-                    Status=self.status, WindowId=0, IconName=ICON, IconPixmap=self.pixmap,
+                    Status=self.status, WindowId=0, IconName=icon_name, IconPixmap=self.pixmap,
                     IconThemePath="", OverlayIconName="", OverlayIconPixmap=[],
-                    AttentionIconName=ICON, AttentionIconPixmap=self.pixmap, AttentionMovieName="",
-                    ToolTip=(ICON,[],"Linux VR",self.tip), ItemIsMenu=False, Menu=MENU_PATH)
+                    AttentionIconName=icon_name, AttentionIconPixmap=self.pixmap, AttentionMovieName="",
+                    ToolTip=(icon_name,self.pixmap,"Linux VR",self.tip), ItemIsMenu=False, Menu=MENU_PATH)
         return V(ITEM_TYPES[key],data[key])
 
     def _dispatch(self, index):

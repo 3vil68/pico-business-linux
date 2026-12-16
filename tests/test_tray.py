@@ -110,6 +110,26 @@ class TrayTest(unittest.TestCase):
         self.assertEqual(item, "/StatusNotifierItem")
         properties, = call(item, "org.freedesktop.DBus.Properties", "GetAll", GLib.Variant("(s)", (ITEM,)))
         self.assertEqual(len(properties["ToolTip"]), 4)
+        # Avoid a theme lookup on hosts that prefer IconName to IconPixmap.
+        pixels = properties["IconPixmap"]
+        self.assertEqual(properties["AttentionIconPixmap"],pixels)
+        self.assertEqual(properties["ToolTip"][1],pixels)
+        self.assertEqual(properties["AttentionIconName"],properties["IconName"])
+        self.assertEqual(properties["ToolTip"][0],properties["IconName"])
+        if pixels:
+            self.assertEqual(properties["IconName"],"")
+            for width,height,argb in pixels:
+                self.assertEqual(len(argb),width*height*4)
+                self.assertIn(255,argb[::4])
+                self.assertIn(0,argb[::4])
+        else:
+            tray.pixmap = [(1,1,bytes([255,15,175,245]))]
+            self.assertEqual(property_value("IconName"),"")
+        tray.pixmap = []
+        fallback = Path(property_value("IconName"))
+        self.assertTrue(fallback.is_absolute() and fallback.is_file())
+        self.assertEqual(fallback.name,"pico-wlan.svg")
+        tray.pixmap = pixels
         menu = properties["Menu"]
         call(item, ITEM, "Activate", GLib.Variant("(ii)", (12, 14)))
         wait(lambda: opened.called, "Activate")

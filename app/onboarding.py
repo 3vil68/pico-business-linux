@@ -12,7 +12,7 @@ import preflight
 
 HERE=Path(__file__).resolve().parent
 PROJECT="https://github.com/3vil68/pico-business-linux"
-VERSION="1.0.0-beta.2"
+VERSION="1.0.0-beta.3"
 
 def installation_hint():
     return tr("Check the required libraries. If application files are missing, open a terminal in the source folder and run “make install” again.")

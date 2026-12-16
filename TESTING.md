@@ -1,4 +1,4 @@
-# Test notes for 1.0.0-beta.2
+# Test notes for 1.0.0-beta.3
 
 ## Hardware
 
@@ -19,7 +19,7 @@ The streaming engine was retested with SteamVR and a simulated headset on this P
 
 ## Tray checks
 
-The tray was tested with Quickshell on Hyprland and a simulated panel on an isolated D-Bus. Checks cover hide and restore, reopening from the launcher, connection prompts, stopping Wi-Fi, explicit exit and loss of the panel. The tray tests used a simulated Wi-Fi process. Run `python3 -B tests/test_tray.py` with `dbus-run-session` installed. Run `python3 -B tests/test_background.py` on a graphical test session.
+The beta.3 icon was checked on the running Quickshell panel with its normal theme. The tray was tested with Quickshell on Hyprland and a simulated panel on an isolated D-Bus. Checks cover hide and restore, reopening from the launcher, connection prompts, stopping Wi-Fi, explicit exit and loss of the panel. The tray tests used a simulated Wi-Fi process. Run `python3 -B tests/test_tray.py` with `dbus-run-session` installed. Run `python3 -B tests/test_background.py` on a graphical test session.
 
 ## SteamVR loopback
 
